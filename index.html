@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ridgeline Roofing — Built to Last 50 Years</title>
-  <meta name="description" content="Licensed, insured roofing. Free inspections, transparent quotes and roof replacement.">
+  <title>Ridgeline Roofing — Website Concept by GHk Digities</title>
+  <meta name="description" content="A fictional UK roofing website, designed and developed by GHk Digities to demonstrate landing page design, accessible forms and careful front-end delivery.">
   <link rel="preload" as="image" type="image/avif" imagesrcset="assets/images/hero-400.avif 400w, assets/images/hero-625.avif 625w" imagesizes="(min-width: 1152px) 504px, (min-width: 1024px) 44vw, calc(100vw - 48px)" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/plus-jakarta-sans-latin-800-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin-400-normal.woff2" crossorigin>
@@ -30,18 +30,17 @@
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
     <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
     <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-7h6v7"/></symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.960.361 1.903.700 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.700A2 2 0 0 1 22 16.92z"/></symbol>
-    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><path d="M9 4H6a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-3"/><path d="M9 3h6v4H9zM9 12h6M9 16h4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
     <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
   </svg>
 
   <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
-  <div class="topbar">
-    <p><span class="topbar__dot" aria-hidden="true"></span><span>Same-day free roof inspections available — <strong>2 slots left today</strong>.</span></p>
-    <a href="tel:5552345678">Call (555) 234-5678</a>
-  </div>
+  <aside class="topbar" aria-label="About this website">
+    <p><span class="topbar__dot" aria-hidden="true"></span><span>Fictional roofing website concept — designed and developed by <strong>GHk Digities</strong>.</span></p>
+  </aside>
 
   <header class="site-header">
     <div class="site-header__inner">
@@ -49,7 +48,8 @@
       <nav class="nav" aria-label="Primary">
         <a href="#home">Home</a>
         <a href="#services">Services</a>
-        <a href="#about">About</a>
+        <a href="#inspections">Inspections</a>
+        <a href="#examples">Examples</a>
         <a href="#faqs">FAQs</a>
       </nav>
       <div class="site-header__actions">
@@ -63,7 +63,8 @@
     <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile" hidden>
       <a href="#home">Home</a>
       <a href="#services">Services</a>
-      <a href="#about">About</a>
+      <a href="#inspections">Inspections</a>
+      <a href="#examples">Examples</a>
       <a href="#faqs">FAQs</a>
     </nav>
   </header>
@@ -72,14 +73,18 @@
     <!-- Hero -->
     <section class="section section--hero split">
       <div class="stack">
-        <p class="eyebrow hero-in"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg><span>Licensed &amp; Insured · Storm-Tested Roofing</span></p>
-        <h1 class="hero-in">Protect your home with a roof built to last 50&nbsp;years</h1>
-        <p class="lead hero-in">Licensed, insured, and storm-tested roofing specialists delivering same-day inspections, transparent quotes, and spotless 1-day replacements—backed by our Lifetime Workmanship Warranty.</p>
+        <p class="eyebrow hero-in"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg><span>Roof Inspections · Repairs · Replacements</span></p>
+        <h1 class="hero-in">Protect your home with a roof built to&nbsp;last</h1>
+        <p class="lead hero-in">Roofing explained clearly, from one slipped tile to a full replacement. Every job follows the same steps: a careful inspection, a photo report and an itemised written quote.</p>
         <div class="hero__actions hero-in">
           <button type="button" class="btn btn--primary" data-open-modal><span>Book Free Inspection</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
-          <a class="btn btn--secondary" href="tel:5552345678"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>(555) 234-5678</span></a>
+          <a class="btn btn--secondary" href="#process"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg><span>See How It Works</span></a>
         </div>
-        <p class="hero__proof hero-in"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><span>2,400+ local homeowners protected · 4.9★ Google Rating · 24-hour response</span></p>
+        <ul class="hero__proof hero-in">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-tick"/></svg>Photo report</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-tick"/></svg>Itemised quote</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-tick"/></svg>Clear next steps</li>
+        </ul>
       </div>
       <div class="media">
         <picture>
@@ -87,8 +92,8 @@
               <img class="media__img" src="assets/images/hero-625.webp" srcset="assets/images/hero-400.webp 400w, assets/images/hero-625.webp 625w" sizes="(min-width: 1152px) 504px, (min-width: 1024px) 44vw, calc(100vw - 48px)" width="625" height="396" alt="Roofer standing on a partly stripped roof of a brick house" fetchpriority="high" decoding="async">
             </picture>
         <div class="media__badges">
-          <p class="glass-badge"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span>1-Day Replacement Guarantee</span></p>
-          <p class="seal"><b>4.9★</b> on Google</p>
+          <p class="glass-badge"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Photo Report With Every Inspection</span></p>
+          <p class="seal"><b>Concept</b> image</p>
         </div>
       </div>
     </section>
@@ -99,51 +104,51 @@
         <article class="service">
           <div class="service__head">
             <span class="service__icon"><svg class="icon icon--md" aria-hidden="true"><use href="#i-clock"/></svg></span>
-            <h2 class="title-sm">Same-Day Inspections</h2>
+            <h2 class="title-sm">Roof Inspections</h2>
           </div>
-          <p>We get on your roof within 24 hours, send you a clear photo report of every issue, and never charge a penny for the diagnostic.</p>
+          <p>A methodical check of the roof covering, flashings, gutters and loft space, with photos and plain-English notes on anything that needs attention.</p>
         </article>
         <article class="service">
           <div class="service__head">
             <span class="service__icon"><svg class="icon icon--md" aria-hidden="true"><use href="#i-home"/></svg></span>
-            <h2 class="title-sm">1-Day Full Replacement</h2>
+            <h2 class="title-sm">Roof Replacement</h2>
           </div>
-          <p>Our dedicated crew completes most residential replacements in a single day, with full magnetic nail sweeps so your driveway stays spotless.</p>
+          <p>A planned programme from scaffolding to clean-up, with the materials, timescale and responsibilities agreed in writing before work begins.</p>
         </article>
         <article class="service">
           <div class="service__head">
             <span class="service__icon"><svg class="icon icon--md" aria-hidden="true"><use href="#i-shield"/></svg></span>
-            <h2 class="title-sm">Insurance Claim Help</h2>
+            <h2 class="title-sm">Storm Damage Support</h2>
           </div>
-          <p>Storm or hail damage? We document everything and work directly with your adjuster so you don't overpay out of pocket.</p>
+          <p>Damage is photographed and described clearly, giving you organised evidence to share with your insurer. The insurer decides what is covered.</p>
         </article>
       </div>
     </section>
 
     <!-- Inspections -->
-    <section id="about" class="section split">
+    <section id="inspections" class="section split">
       <div class="stack" data-reveal>
-        <h2>Stop Small Leaks Before They Turn Into $10,000 Interior Repairs</h2>
-        <p>Most homeowners don't notice roof damage until water hits the ceiling. Our 21-point inspection catches lifted shingles, cracked flashing, and hidden moisture early—saving you thousands before the next storm hits.</p>
+        <h2>Stop Small Leaks Before They Turn Into Major Interior Repairs</h2>
+        <p>Roof damage often goes unnoticed until water reaches the ceiling. A regular inspection looks for slipped tiles, worn flashing and hidden damp while they are still small jobs.</p>
         <ul class="bullets">
-          <li>Detailed drone &amp; on-roof photo report delivered the same day</li>
-          <li>Upfront, written pricing with zero hidden fees or surprise add-ons</li>
-          <li>Financing options available starting at $99/month</li>
-          <li>Backed by a 50-year manufacturer warranty + Lifetime Labor Guarantee</li>
+          <li>Photos of every issue found, with a plain-English explanation</li>
+          <li>An itemised written quote, so each cost is easy to question</li>
+          <li>Repairs considered first, with replacement only where it makes sense</li>
+          <li>Warranty terms explained in writing before any work is agreed</li>
         </ul>
       </div>
       <div id="compare-card" class="panel" data-reveal>
-        <div class="panel__head"><p class="panel__title">Cost Prevention Breakdown</p><p class="panel__note">Avg. Homeowner Savings</p></div>
+        <div class="panel__head"><p class="panel__title">Why Early Checks Matter</p><p class="panel__note">Illustrative example</p></div>
         <div class="compare compare--good">
-          <p class="compare__flag">Most popular</p>
-          <div><p class="compare__title">Early Inspection &amp; Minor Repair</p><p class="compare__meta">Flashing seal + lifted shingles</p></div>
-          <p class="pill pill--good">$0–$<span data-count="450">450</span></p>
+          <p class="compare__flag">Act early</p>
+          <div><p class="compare__title">Early Inspection &amp; Minor Repair</p><p class="compare__meta">Reseal flashing, refix slipped tiles</p></div>
+          <p class="pill pill--good"><span data-count="2">2</span> stages</p>
         </div>
         <div class="compare compare--bad">
-          <div><p class="compare__title">Delayed Water Damage Repair</p><p class="compare__meta">Drywall, insulation, mold remediation</p></div>
-          <p class="pill pill--bad">$<span data-count="10000">10,000</span>+</p>
+          <div><p class="compare__title">Delayed Water Damage Repair</p><p class="compare__meta">Roof repair, drying out, insulation, plasterboard, mould treatment, redecoration</p></div>
+          <p class="pill pill--bad"><span data-count="6">6</span> stages</p>
         </div>
-        <button type="button" class="text-link" data-open-modal><span>Schedule your free preventative check</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        <button type="button" class="text-link" data-open-modal><span>Try the inspection booking demo</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
       </div>
     </section>
 
@@ -152,82 +157,73 @@
       <div id="tracker-card" class="tracker" data-reveal>
         <div class="phone">
           <div class="phone__speaker"></div>
-          <div class="phone__head"><p class="phone__title">Live Project Status</p><p class="phone__chip">● Active</p></div>
+          <div class="phone__head"><p class="phone__title">Example Project</p><p class="phone__chip">Concept</p></div>
           <ol class="checkins">
               <li class="checkin">
                 <svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>
-                <div><p class="checkin__title">Crew Arrived &amp; Setup</p><p class="checkin__meta">7:15 AM · Driveway tarps placed</p></div>
+                <div><p class="checkin__title">Scaffold &amp; Setup</p><p class="checkin__meta">Access and edge protection in place</p></div>
               </li>
               <li class="checkin">
                 <svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>
-                <div><p class="checkin__title">Old Shingles Stripped</p><p class="checkin__meta">10:30 AM · 14 photos uploaded</p></div>
+                <div><p class="checkin__title">Old Covering Removed</p><p class="checkin__meta">Timbers checked and photographed</p></div>
               </li>
               <li class="checkin checkin--now">
                 <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
-                <div><p class="checkin__title">Installing Architectural Shingles</p><p class="checkin__meta">Est. completion: 4:30 PM today</p></div>
+                <div><p class="checkin__title">New Roof Going On</p><p class="checkin__meta">Membrane, battens, then covering</p></div>
               </li>
           </ol>
           <div class="progress">
-            <p class="progress__label"><span>Completion</span><span><span data-progress-count="72">72</span>%</span></p>
+            <p class="progress__label"><span>Example progress</span><span><span data-progress-count="72">72</span>%</span></p>
             <div class="progress__track"><div id="progress-fill" class="progress__fill"></div></div>
           </div>
         </div>
       </div>
       <div class="stack" data-reveal>
-        <h2>Track Every Step of Your Roof Replacement From Your Phone</h2>
-        <p>No chasing contractors or wondering when the crew will show up. From material drop-off to the final cleanup walkthrough, you get real-time text updates and photo proof at every stage.</p>
+        <h2>See Every Step of Your Roof Replacement, Start to Finish</h2>
+        <p>Good roofing work is easy to follow. This interface concept shows how a roofer could present each stage to a homeowner. It is a design illustration, not a working tracking product.</p>
         <ul class="ticks">
-          <li><svg class="icon icon--md" aria-hidden="true"><use href="#i-check-circle"/></svg><span>Live arrival alerts &amp; crew check-ins</span></li>
-          <li><svg class="icon icon--md" aria-hidden="true"><use href="#i-share"/></svg><span>Share inspection photos directly with your insurance adjuster</span></li>
-          <li><svg class="icon icon--md" aria-hidden="true"><use href="#i-globe"/></svg><span>Digital warranty certificate stored forever for home resale</span></li>
+          <li><svg class="icon icon--md" aria-hidden="true"><use href="#i-search"/></svg><span><strong>Inspect:</strong> photos, findings and options</span></li>
+          <li><svg class="icon icon--md" aria-hidden="true"><use href="#i-clipboard"/></svg><span><strong>Agree:</strong> itemised quote, materials and dates</span></li>
+          <li><svg class="icon icon--md" aria-hidden="true"><use href="#i-home"/></svg><span><strong>Complete:</strong> roof work, clean-up and final walk-round</span></li>
         </ul>
       </div>
     </section>
 
-    <!-- Reviews -->
+    <!-- Example projects -->
     <section id="examples" class="section section--tint">
-      <p class="section__note">Sample reviews, to be replaced with real customer reviews.</p>
+      <div class="section__head">
+        <h2>Example Roofing Projects</h2>
+        <p>Illustrative scenarios that show how project work could be presented. They are not completed client work.</p>
+      </div>
       <div class="grid-3 grid-3--cards">
         <article class="card">
           <div class="card__body">
-            <p class="card__stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
-            <p class="card__tag">Leak and flashing repair</p>
-            <p class="card__text">“Ridgeline came out the same afternoon I called about a leak. They showed me photos of the damaged flashing, gave me an honest price on the spot, and fixed it before the rain hit that night.”</p>
+            <p class="card__tag">Repair example</p>
+            <h3 class="title-sm">Slipped tiles and worn flashing</h3>
           </div>
           <div class="card__foot">
-            <picture>
-              <source type="image/avif" srcset="assets/images/mark-44.avif 44w, assets/images/mark-52.avif 52w" sizes="44px">
-              <img class="card__avatar" src="assets/images/mark-52.webp" srcset="assets/images/mark-44.webp 44w, assets/images/mark-52.webp 52w" sizes="44px" width="44" height="44" alt="Mark Stevens" loading="lazy" decoding="async">
-            </picture>
-            <div><p class="card__name">Mark Stevens</p><p class="card__role">Homeowner, Full Repair</p></div>
+            <span class="card__icon"><svg class="icon icon--md" aria-hidden="true"><use href="#i-search"/></svg></span>
+            <div><p class="card__name">What the page would show</p><p class="card__role">Photos before, during and after</p></div>
           </div>
         </article>
         <article class="card">
           <div class="card__body">
-            <p class="card__stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
-            <p class="card__tag">Full storm replacement</p>
-            <p class="card__text">“Our entire roof was stripped, replaced, and cleaned up in one day. Not a single nail left in the yard, and they handled all the back-and-forth with our insurance company.”</p>
+            <p class="card__tag">Replacement example</p>
+            <h3 class="title-sm">Full roof renewal</h3>
           </div>
           <div class="card__foot">
-            <picture>
-              <source type="image/avif" srcset="assets/images/sarah-44.avif 44w, assets/images/sarah-52.avif 52w" sizes="44px">
-              <img class="card__avatar" src="assets/images/sarah-52.webp" srcset="assets/images/sarah-44.webp 44w, assets/images/sarah-52.webp 52w" sizes="44px" width="44" height="44" alt="Sarah Jenkins" loading="lazy" decoding="async">
-            </picture>
-            <div><p class="card__name">Sarah Jenkins</p><p class="card__role">Homeowner, Storm Replacement</p></div>
+            <span class="card__icon"><svg class="icon icon--md" aria-hidden="true"><use href="#i-home"/></svg></span>
+            <div><p class="card__name">What the page would show</p><p class="card__role">Scope, materials and programme</p></div>
           </div>
         </article>
         <article class="card">
           <div class="card__body">
-            <p class="card__stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
-            <p class="card__tag">Shingle roof upgrade</p>
-            <p class="card__text">“Easily the most professional contractor we've hired. Transparent quote, zero sales pressure during the free inspection, and the new charcoal shingles completely transformed our house.”</p>
+            <p class="card__tag">Storm example</p>
+            <h3 class="title-sm">Damage record for an insurer</h3>
           </div>
           <div class="card__foot">
-            <picture>
-              <source type="image/avif" srcset="assets/images/david-44.avif 44w, assets/images/david-52.avif 52w" sizes="44px">
-              <img class="card__avatar" src="assets/images/david-52.webp" srcset="assets/images/david-44.webp 44w, assets/images/david-52.webp 52w" sizes="44px" width="44" height="44" alt="David &amp; Claire Miller" loading="lazy" decoding="async">
-            </picture>
-            <div><p class="card__name">David &amp; Claire Miller</p><p class="card__role">Homeowners, Roof Upgrade</p></div>
+            <span class="card__icon"><svg class="icon icon--md" aria-hidden="true"><use href="#i-camera"/></svg></span>
+            <div><p class="card__name">What the page would show</p><p class="card__role">Dated photos and written notes</p></div>
           </div>
         </article>
       </div>
@@ -236,27 +232,27 @@
     <!-- FAQs -->
     <section id="faqs" class="section">
       <div class="faqs" data-reveal>
-        <div class="faqs__head"><h2>Questions Before You Book?</h2><p>Everything you need to know about our free inspection, pricing, and warranty process.</p></div>
+        <div class="faqs__head"><h2>Questions Before You Book?</h2><p>Straight answers about roof inspections, timescales and this demonstration website.</p></div>
         <div class="faqs__list">
           <details class="faq" open>
-            <summary><span>Is the roof inspection really free with no obligation?</span><svg class="icon icon--md faq__icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <p>Yes. Our 21-point inspection and photo report are 100% free. You'll get an honest assessment of whether you need a minor repair, a full replacement, or nothing at all.</p>
+            <summary><span>Is Ridgeline Roofing a real company?</span><svg class="icon icon--md faq__icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>No. Ridgeline Roofing is a fictional business created by GHk Digities as a portfolio concept. It does not carry out roofing work, and it cannot take bookings.</p>
           </details>
           <details class="faq">
-            <summary><span>How fast can you come out to inspect my roof?</span><svg class="icon icon--md faq__icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <p>For active leaks or storm damage, we offer same-day emergency inspections. Standard free inspections are scheduled within 24–48 hours.</p>
+            <summary><span>What would a roof inspection cover?</span><svg class="icon icon--md faq__icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>The roof covering, ridges, flashings, valleys, chimneys and gutters, plus the loft where there is access. The findings would be set out in a photo report with recommended next steps.</p>
           </details>
           <details class="faq">
-            <summary><span>Will you help me deal with my homeowners insurance?</span><svg class="icon icon--md faq__icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <p>Yes. We provide complete photo documentation, meet with your adjuster on-site, and ensure storm-related damage is properly covered.</p>
+            <summary><span>Would a photo report help with an insurance claim?</span><svg class="icon icon--md faq__icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>It can give you clear, organised evidence of the damage. Your insurer decides whether a claim is covered, so a roofer should never promise the outcome.</p>
           </details>
           <details class="faq">
             <summary><span>How long does a full roof replacement take?</span><svg class="icon icon--md faq__icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <p>Most residential roofs are completely removed, replaced, and cleaned up in just one day.</p>
+            <p>It depends on the size of the roof, the covering, access and the weather. A roofer should survey the roof first, then agree a realistic programme in writing.</p>
           </details>
           <details class="faq">
-            <summary><span>What warranty do I get on the work?</span><svg class="icon icon--md faq__icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <p>Every replacement includes a 50-year manufacturer material warranty plus Ridgeline's Lifetime Workmanship Guarantee.</p>
+            <summary><span>What happens to the details I type into the forms?</span><svg class="icon icon--md faq__icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Nothing leaves your device. The forms check your entries in the browser to demonstrate the experience, then clear them. Nothing is submitted or stored.</p>
           </details>
         </div>
       </div>
@@ -265,10 +261,10 @@
     <!-- Closing call to action -->
     <section class="section section--cta">
       <div class="cta" data-reveal>
-        <p class="cta__chip">Limited Weekly Inspection Slots</p>
+        <p class="cta__chip">Interactive Demonstration</p>
         <h2>Don't Wait for the Next Storm to Find Out You Have a Leak</h2>
         <button type="button" class="btn btn--primary btn--pill btn--wide" data-open-modal><span>Book Free Inspection</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button>
-        <p class="cta__note">Takes 30 seconds. Speak directly with a local estimator, never a call center.</p>
+        <p class="cta__note">Try the booking form. It is a demonstration, so nothing you enter is submitted or stored.</p>
       </div>
     </section>
 
@@ -276,43 +272,39 @@
       <div class="site-footer__grid">
         <div>
           <a class="logo-link" href="#home" aria-label="Ridgeline Roofing Home"><svg class="logo logo--footer" viewBox="0 0 180 56" aria-hidden="true"><use href="#logo"/></svg></a>
-          <p>Licensed, bonded, and insured residential roofing specialists backed by a 50-year warranty.</p>
+          <p>A fictional roofing company, created as a portfolio concept. Not an operating business.</p>
         </div>
         <div>
           <h3>Services</h3>
           <ul>
-            <li><a href="#services">Roof Repair</a></li>
+            <li><a href="#services">Roof Inspections</a></li>
             <li><a href="#services">Roof Replacement</a></li>
-            <li><a href="#services">Storm Damage</a></li>
-            <li><button type="button" data-open-modal>Free Inspection</button></li>
+            <li><a href="#services">Storm Damage Support</a></li>
           </ul>
         </div>
         <div>
-          <h3>Company</h3>
+          <h3>Explore</h3>
           <ul>
-            <li><a href="#about">About Us</a></li>
-            <li><a href="#about">Warranty</a></li>
+            <li><a href="#inspections">Early Checks</a></li>
+            <li><a href="#process">How It Works</a></li>
+            <li><a href="#examples">Examples</a></li>
             <li><a href="#faqs">FAQs</a></li>
           </ul>
         </div>
         <div>
-          <h3>Contact</h3>
-          <ul>
-            <li><a href="tel:5552345678">(555) 234-5678</a></li>
-            <li><a class="break" href="mailto:hello@ridgelineroofing.com">hello@ridgelineroofing.com</a></li>
-            <li>Mon–Sat: 7AM–7PM</li>
-          </ul>
+          <h3>Demo and privacy</h3>
+          <p id="privacy">The forms on this website are demonstrations. They do not collect, send or store personal information.</p>
         </div>
-        <form id="newsletter-form" class="newsletter">
-          <label for="newsletter-email">Seasonal Maintenance Tips</label>
+        <form id="newsletter-form" class="newsletter" novalidate>
+          <label for="newsletter-email">Seasonal Roof Tips <span class="tag">Demo</span></label>
           <div class="newsletter__row">
-            <input id="newsletter-email" type="email" required placeholder="Enter your email">
-            <button type="submit" aria-label="Subscribe"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></button>
+            <input id="newsletter-email" type="email" inputmode="email" autocomplete="off" required placeholder="name@example.com" aria-describedby="newsletter-status">
+            <button type="submit" aria-label="Try the sign-up demo" data-needs-js disabled><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></button>
           </div>
-          <p id="newsletter-status">Get a free pre-storm roof checklist delivered to your inbox.</p>
+          <p id="newsletter-status" role="status">Demonstration only. No email is sent and no address is stored.</p>
         </form>
       </div>
-      <div class="site-footer__legal"><p>© 2026 Ridgeline Roofing. All rights reserved.</p><p>Licensed · Bonded · Insured</p></div>
+      <div class="site-footer__legal"><p>© 2026 GHk Digities</p><p>Fictional roofing website concept</p></div>
     </footer>
   </main>
 
@@ -321,32 +313,47 @@
     <div class="modal__panel">
       <button type="button" class="modal__close" data-close-modal aria-label="Close modal"><svg class="icon icon--md" aria-hidden="true"><use href="#i-close"/></svg></button>
       <div id="booking-form-view">
-        <p class="modal__chip">2 slots left today</p>
+        <p class="modal__chip">Demonstration form</p>
         <h2 id="booking-title">Book Your Free Inspection</h2>
-        <p class="modal__intro">We'll confirm your appointment within 15 minutes during business hours.</p>
-        <form id="booking-form" class="form">
-          <div class="field"><label for="lead-name">Full Name</label><input id="lead-name" type="text" required placeholder="John Miller"></div>
+        <p class="modal__intro">Ridgeline Roofing is fictional. Nothing you type here is submitted or stored.</p>
+        <!-- Inputs have no name attributes on purpose, so a browser can never serialise them into a request. -->
+        <form id="booking-form" class="form" novalidate>
+          <p id="booking-status" class="visually-hidden" role="status"></p>
+          <div class="field">
+              <label for="lead-name">Full Name</label>
+              <input id="lead-name" type="text" autocomplete="off" minlength="2" placeholder="Sample Homeowner" required aria-describedby="lead-name-error">
+              <p id="lead-name-error" class="field__error" hidden></p>
+            </div>
           <div class="form__row">
-            <div class="field"><label for="lead-phone">Phone Number</label><input id="lead-phone" type="tel" required placeholder="(555) 123-4567"></div>
-            <div class="field"><label for="lead-zip">ZIP Code</label><input id="lead-zip" type="text" required placeholder="90210"></div>
+            <div class="field">
+              <label for="lead-phone">UK Phone Number</label>
+              <input id="lead-phone" type="tel" inputmode="tel" autocomplete="off" placeholder="01632 960123" required aria-describedby="lead-phone-error">
+              <p id="lead-phone-error" class="field__error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="lead-postcode">Postcode</label>
+              <input id="lead-postcode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AA1 1AA" required aria-describedby="lead-postcode-error">
+              <p id="lead-postcode-error" class="field__error" hidden></p>
+            </div>
           </div>
           <div class="field">
             <label for="lead-issue">How can we help?</label>
             <select id="lead-issue">
-              <option>Free 21-Point Roof Inspection</option>
-              <option>Active Roof Leak</option>
-              <option>Storm / Hail Damage</option>
-              <option>Full Roof Replacement Quote</option>
+              <option>Roof inspection</option>
+              <option>Active roof leak</option>
+              <option>Storm damage</option>
+              <option>Roof replacement quote</option>
             </select>
           </div>
-          <button type="submit" class="btn btn--primary btn--pill btn--block">Confirm Free Inspection</button>
-          <p class="form__note">No credit card required · 100% free &amp; no obligation</p>
+          <button type="submit" class="btn btn--primary btn--pill btn--block" data-needs-js disabled>Complete Booking Demo</button>
+          <p class="form__note">Just looking? <button type="button" id="fill-sample" class="inline-link" data-needs-js disabled>Fill in sample details</button></p>
+          <noscript><p class="form__note">This demonstration needs JavaScript, so the buttons are switched off.</p></noscript>
         </form>
       </div>
       <div id="booking-success" class="success" hidden>
         <span class="success__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-tick"/></svg></span>
-        <h2>Request Received!</h2>
-        <p id="booking-message"></p>
+        <h2>Demo Completed Successfully</h2>
+        <p>This is a portfolio demonstration. No information has been submitted or stored.</p>
         <button type="button" class="btn btn--blue" data-close-modal>Done</button>
       </div>
     </div>

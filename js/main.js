@@ -7,6 +7,24 @@
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const animate = !reduceMotion && "IntersectionObserver" in window;
 
+  /* Format checks only. They do not confirm that a number or address exists. */
+  const UK_PHONE = /^(?:\+44|0044|0)0?(?:[1235789]\d{8,9})$/;
+  const UK_POSTCODE = /^(?:GIR0AA|(?:[A-PR-UWYZ](?:\d{1,2}|[A-HK-Y]\d(?:\d|[ABEHMNPRV-Y])?|\d[A-HJKPSTUW]))\d[ABD-HJLNP-UW-Z]{2})$/i;
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  /* message: "" marks a field valid, text marks it invalid, null clears it. Returns validity. */
+  function setFieldState(input, errorElement, message) {
+    const invalid = Boolean(message);
+    if (message === null) input.removeAttribute("aria-invalid");
+    else input.setAttribute("aria-invalid", String(invalid));
+    input.classList.toggle("is-valid", message === "");
+    if (errorElement) {
+      errorElement.textContent = message || "";
+      errorElement.hidden = !invalid;
+    }
+    return !invalid;
+  }
+
   /* Runs a callback once, the first time an element is on screen. */
   function onceVisible(element, options, callback) {
     if (!element) return;
@@ -120,7 +138,10 @@
     const formView = $("#booking-form-view");
     const success = $("#booking-success");
     const showSuccess = (done) => { formView.hidden = done; success.hidden = !done; };
-    const close = () => { modal.hidden = true; };
+    const close = () => {
+      modal.hidden = true;
+      resetForm();
+    };
 
     $$("[data-open-modal]").forEach((opener) => opener.addEventListener("click", () => {
       showSuccess(false);
@@ -130,23 +151,73 @@
     modal.addEventListener("click", (event) => { if (event.target === modal) close(); });
     addEventListener("keydown", (event) => { if (event.key === "Escape") close(); });
 
+    /* Demonstration validation. Entries are checked here in the browser only. */
+    const status = $("#booking-status");
+    const rules = {
+      "lead-name": (value) => {
+        if (!value) return "Enter a name, or use the sample details.";
+        return value.length < 2 ? "Enter at least 2 characters." : "";
+      },
+      "lead-phone": (value) => {
+        if (!value) return "Enter a UK phone number.";
+        return UK_PHONE.test(value.replace(/[\s().-]/g, "")) ? "" : "Enter a UK number, such as 01632 960123.";
+      },
+      "lead-postcode": (value) => {
+        if (!value) return "Enter a postcode.";
+        return UK_POSTCODE.test(value.replace(/\s/g, "")) ? "" : "Enter a full UK postcode, such as AA1 1AA.";
+      },
+    };
+    const inputs = Object.keys(rules).map((id) => $(`#${id}`));
+    const check = (input) => setFieldState(input, $(`#${input.id}-error`), rules[input.id](input.value.trim()));
+    const resetForm = () => {
+      form.reset();
+      status.textContent = "";
+      inputs.forEach((input) => setFieldState(input, $(`#${input.id}-error`), null));
+    };
+
+    /* Check a field when the visitor leaves it, then keep the message up to date. */
+    inputs.forEach((input) => {
+      input.addEventListener("blur", () => { if (input.value.trim()) check(input); });
+      input.addEventListener("input", () => { if (input.getAttribute("aria-invalid") === "true") check(input); });
+    });
+
+    $("#fill-sample").addEventListener("click", () => {
+      const sample = { "lead-name": "Sample Homeowner", "lead-phone": "01632 960123", "lead-postcode": "AA1 1AA" };
+      inputs.forEach((input) => { input.value = sample[input.id]; check(input); });
+      status.textContent = "Sample details added.";
+    });
+
     form.addEventListener("submit", (event) => {
       event.preventDefault();
-      $("#booking-message").textContent = `Thanks, ${$("#lead-name").value.trim()}! We received your request for "${$("#lead-issue").value}". A Ridgeline Roofing specialist will call you within 15 minutes to confirm your free inspection slot.`;
+      const invalid = inputs.filter((input) => !check(input));
+      if (invalid.length) {
+        status.textContent = `${invalid.length} ${invalid.length === 1 ? "field needs" : "fields need"} attention.`;
+        invalid[0].focus();
+        return;
+      }
+      resetForm();
       showSuccess(true);
-      form.reset();
     });
   }
 
-  /* Newsletter ------------------------------------------------------------ */
+  /* Newsletter demonstration ---------------------------------------------- */
   const newsletter = $("#newsletter-form");
   if (newsletter) {
+    const email = $("#newsletter-email");
+    const message = $("#newsletter-status");
     newsletter.addEventListener("submit", (event) => {
       event.preventDefault();
-      const status = $("#newsletter-status");
-      status.textContent = "Sent! Check your inbox for the pre-storm roof checklist.";
-      status.classList.add("is-success");
-      newsletter.reset();
+      const valid = EMAIL.test(email.value.trim());
+      setFieldState(email, null, valid ? null : "invalid");
+      message.className = valid ? "is-success" : "is-error";
+      message.textContent = valid
+        ? "Demo complete. No email was sent and nothing was stored."
+        : "Enter an email address in the format name@example.com.";
+      if (valid) newsletter.reset();
+      else email.focus();
     });
   }
+
+  /* Submit buttons start disabled, so nothing can be sent without this script. */
+  $$("[data-needs-js]").forEach((button) => { button.disabled = false; });
 })();
