@@ -36,7 +36,7 @@
   }
 
   /* Counts from 0 to target with an ease-out curve. */
-  function countUp(element, target, duration = 500) {
+  function countUp(element, target, duration = 1000) {
     const start = performance.now();
     const tick = (now) => {
       const progress = Math.min((now - start) / duration, 1);
@@ -67,8 +67,8 @@
   if (animate) {
     const counters = $$("[data-count]");
     counters.forEach((counter) => { counter.textContent = "0"; });
-    onceVisible($("#compare-card"), { threshold: 0.25 }, () =>
-      counters.forEach((counter) => countUp(counter, Number(counter.dataset.count))));
+    onceVisible($("#compare-card"), { threshold: 0.25 }, () => setTimeout(() =>
+      counters.forEach((counter) => countUp(counter, Number(counter.dataset.count))), 250));
 
     const steps = $$(".checkin");
     const fill = $("#progress-fill");
@@ -83,24 +83,26 @@
       });
     }
 
-    /* Sections below the fold fade up. Focus reveals them early for keyboard users. */
+    /* Content below the fold fades up as it arrives, and neighbours follow one
+       another. Focus reveals it early for keyboard users. */
     const show = (element, delay = 0) => {
       if (element.style.opacity !== "0") return;
       element.style.opacity = "";
       element.animate(
-        [{ opacity: 0, transform: "translateY(24px)" }, { opacity: 1, transform: "none" }],
-        { duration: 450, delay, easing: "ease-out", fill: "backwards" },
+        [{ opacity: 0, transform: "translateY(28px)" }, { opacity: 1, transform: "none" }],
+        { duration: 700, delay, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" },
       );
     };
     const reveal = new IntersectionObserver((entries) => {
       entries.filter((entry) => entry.isIntersecting).forEach((entry, index) => {
-        show(entry.target, index * 100);
+        show(entry.target, index * 110);
         reveal.unobserve(entry.target);
       });
-    }, { rootMargin: "0px 0px -40px" });
-    $$("[data-reveal], .service, .card, .site-footer__grid > *")
+    }, { rootMargin: "0px 0px -8%" });
+    $$("[data-reveal], .section__head, .service, .card, .site-footer__grid > *")
       .filter((element) => element.getBoundingClientRect().top >= innerHeight)
       .forEach((element) => {
+        element.style.animation = "none";
         element.style.opacity = "0";
         element.addEventListener("focusin", () => show(element));
         reveal.observe(element);

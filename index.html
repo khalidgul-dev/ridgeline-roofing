@@ -34,7 +34,7 @@
 
   <!-- Icon sprite: reference with <use href="#i-name"> -->
   <svg class="sprite" aria-hidden="true">
-    <symbol id="logo" viewBox="0 0 180 56">
+    <symbol id="logo" viewBox="28 0 124 56">
       <path d="M58 17 90 4l16 6.5V6h6v7l10 4h-6L90 7.2 64 17Z"/>
       <text class="logo__name" x="90" y="36" text-anchor="middle">RIDGELINE</text>
       <text class="logo__sub" x="90" y="51" text-anchor="middle">ROOFING</text>
@@ -65,7 +65,7 @@
 
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="logo-link" href="#home" aria-label="Ridgeline Roofing Home"><svg class="logo" viewBox="0 0 180 56" aria-hidden="true"><use href="#logo"/></svg></a>
+      <a class="logo-link" href="#home" aria-label="Ridgeline Roofing Home"><svg class="logo" viewBox="0 0 124 56" aria-hidden="true"><use href="#logo"/></svg></a>
       <nav class="nav" aria-label="Primary">
         <a href="#home">Home</a>
         <a href="#services">Services</a>
@@ -97,15 +97,25 @@
       <div class="stack">
         <p class="eyebrow hero-in"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg><span>Slate, Tile and Flat Roofing</span></p>
         <h1 class="hero-in">Protect your home with a roof built to last</h1>
-        <p class="hero-in">Roofing explained clearly, from one slipped slate to a full re-roof. Every job follows the same steps: a careful inspection, a photo report and an itemised written quote.</p>
+        <p class="hero-in">Roofing explained clearly, from one slipped slate to a full <span class="nowrap">re-roof</span>. Every job follows the same steps: a careful inspection, a photo report and an itemised written quote.</p>
         <div class="hero__actions hero-in">
           <a href="#booking" class="btn btn--primary" data-open-modal><span>Book Free Inspection</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
           <a class="btn btn--secondary" href="#process"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg><span>See How It Works</span></a>
         </div>
-        <ul class="hero__proof hero-in">
-          <li><svg class="icon" aria-hidden="true"><use href="#i-tick"/></svg>Photo report</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-tick"/></svg>Itemised quote</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-tick"/></svg>Clear next steps</li>
+        <!-- Service-based indicators only. Add ratings or statistics only when they can be proved. -->
+        <ul class="trust hero-in" aria-label="What every inspection includes">
+          <li class="trust__item">
+            <span class="trust__icon"><svg class="icon icon--md" aria-hidden="true"><use href="#i-camera"/></svg></span>
+            <span class="trust__text"><strong>Photo Report</strong><span>Every issue shown</span></span>
+          </li>
+          <li class="trust__item">
+            <span class="trust__icon"><svg class="icon icon--md" aria-hidden="true"><use href="#i-clipboard"/></svg></span>
+            <span class="trust__text"><strong>Itemised Quote</strong><span>Each cost listed</span></span>
+          </li>
+          <li class="trust__item">
+            <span class="trust__icon"><svg class="icon icon--md" aria-hidden="true"><use href="#i-check-circle"/></svg></span>
+            <span class="trust__text"><strong>Clear Next Steps</strong><span>Now, soon or later</span></span>
+          </li>
         </ul>
       </div>
       <div class="media">
@@ -149,15 +159,15 @@
     </section>
 
     <!-- Inspections -->
-    <section id="inspections" class="section split">
+    <section id="inspections" class="section section--brand split">
       <div class="stack" data-reveal>
         <h2>Stop Small Leaks Before They Turn Into Major Interior Repairs</h2>
         <p>Roof damage often goes unnoticed until water reaches the ceiling. A regular inspection looks for slipped slates, cracked tiles, worn leadwork and hidden damp while they are still small jobs.</p>
-        <ul class="bullets">
-          <li>Photos of every issue found, with a plain-English explanation</li>
-          <li>An itemised written quote, so each cost is easy to question</li>
-          <li>Repairs considered first, with replacement only where it makes sense</li>
-          <li>Warranty terms explained in writing before any work is agreed</li>
+        <ul class="bullets bullets--ticks">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-tick"/></svg><span>Photos of every issue found, with a plain-English explanation</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-tick"/></svg><span>An itemised written quote, so each cost is easy to question</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-tick"/></svg><span>Repairs considered first, with replacement only where it makes sense</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-tick"/></svg><span>Warranty terms explained in writing before any work is agreed</span></li>
         </ul>
       </div>
       <div id="compare-card" class="panel" data-reveal>
@@ -165,11 +175,11 @@
         <div class="compare compare--good">
           <p class="compare__flag">Act early</p>
           <div><p class="compare__title">Early Inspection &amp; Minor Repair</p><p class="compare__meta">Renew leadwork, refix slipped slates</p></div>
-          <p class="pill pill--good"><span data-count="2">2</span> stages</p>
+          <p class="stat stat--lime"><span class="stat__num" data-count="2">2</span> <span class="stat__unit">Stages</span></p>
         </div>
         <div class="compare compare--bad">
           <div><p class="compare__title">Delayed Water Damage Repair</p><p class="compare__meta">Roof repair, drying out, insulation, plasterboard, mould treatment, redecoration</p></div>
-          <p class="pill pill--bad"><span data-count="6">6</span> stages</p>
+          <p class="stat stat--orange"><span class="stat__num" data-count="6">6</span> <span class="stat__unit">Stages</span></p>
         </div>
         <a href="#booking" class="text-link" data-open-modal><span>Try the inspection booking demo</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
       </div>
@@ -196,7 +206,7 @@
               </li>
           </ol>
           <div class="progress">
-            <p class="progress__label"><span>Example progress</span><span><span data-progress-count="72">72</span>%</span></p>
+            <p class="progress__label"><span>Example progress</span><span class="progress__num"><span data-progress-count="72">72</span>%</span></p>
             <div class="progress__track"><div id="progress-fill" class="progress__fill"></div></div>
           </div>
         </div>
@@ -316,7 +326,7 @@
       <h2 class="visually-hidden">Site information</h2>
       <div class="site-footer__grid">
         <div>
-          <a class="logo-link" href="#home" aria-label="Ridgeline Roofing Home"><svg class="logo" viewBox="0 0 180 56" aria-hidden="true"><use href="#logo"/></svg></a>
+          <a class="logo-link" href="#home" aria-label="Ridgeline Roofing Home"><svg class="logo" viewBox="0 0 124 56" aria-hidden="true"><use href="#logo"/></svg></a>
           <p>A fictional roofing company, created as a portfolio concept. Not an operating business.</p>
         </div>
         <div>
