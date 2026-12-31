@@ -1,0 +1,46 @@
+# Static site: no build command and no dependencies.
+[build]
+  publish = "."
+
+# ---------------------------------------------------------------- Security ---
+# The policy allows only files from this site. Forms cannot submit anywhere and
+# scripts cannot open connections, so the demos cannot send data.
+#
+# Netlify injects its "Powered by Netlify" badge with inline code. Netlify
+# documents that a policy without 'unsafe-inline' stops the badge rendering.
+# Control the badge itself in Project configuration > General.
+#
+# HSTS is not set here because Netlify already sends it on netlify.app. Review
+# it when a custom domain is added.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    # Ridgeline is fictional, so keep it out of search results.
+    X-Robots-Tag = "noindex"
+
+# ----------------------------------------------------------------- Caching ---
+# Fonts and images are cached for a year. Give a file a new name when its
+# contents change. HTML, CSS and JavaScript keep Netlify's default, which
+# checks for a newer version on every visit.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Keep project files off the public site.
+[[redirects]]
+  from = "/README.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/404.html"
+  status = 404
+  force = true

@@ -1,0 +1,3 @@
+# Crawling is allowed so that search engines can read the noindex instruction.
+User-agent: *
+Allow: /
