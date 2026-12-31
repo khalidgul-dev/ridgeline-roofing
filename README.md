@@ -1,6 +1,6 @@
 # Ridgeline Roofing: website concept
 
-A fictional UK roofing landing page, designed and developed by **GHk Digities** as a portfolio piece. Ridgeline Roofing is not a real company. The site has no real reviews, accreditations, prices or contact details.
+A fictional UK roofing landing page, designed and developed by **GHk Digities** as a portfolio piece. Ridgeline Roofing is not a real company. The site has no real reviews, accreditations, prices or contact details. The rating, project count and testimonials are invented, and each is labelled on the page as demo content.
 
 - `index.html`: the landing page
 - `case-study.html`: goals, approach, and before-and-after findings
@@ -21,7 +21,8 @@ Then open <http://localhost:8080>. A basic server does not apply `netlify.toml`,
 | Path | Contents |
 | --- | --- |
 | `css/styles.css` | All styles. Colours, type, spacing and shadows are variables in section 2. |
-| `js/main.js` | Menu, popup, form demos and animations. No dependencies. |
+| `js/main.js` | Menu, popup, form demos, accordion and animations. |
+| `assets/vendor/gsap-3.15.1/` | GSAP and ScrollTrigger, used for the process timeline only. Hosted here so the security policy can stay strict. [Licence](https://gsap.com/standard-license). |
 | `assets/images/` | Responsive AVIF and WebP images, plus the sharing image. |
 | `assets/fonts/` | Self-hosted Inter and Plus Jakarta Sans. |
 | `netlify.toml` | Security headers, caching and redirects. |

@@ -27,6 +27,8 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/plus-jakarta-sans-latin-800-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin-400-normal.woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
+  <script src="assets/vendor/gsap-3.15.1/gsap.min.js" defer></script>
+  <script src="assets/vendor/gsap-3.15.1/ScrollTrigger.min.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body id="home">
@@ -43,7 +45,6 @@
     <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-tick" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 12.5 9 5 9-5M3 17l9 5 9-5"/></symbol>
     <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
@@ -53,6 +54,8 @@
     <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></symbol>
     <symbol id="i-clipboard" viewBox="0 0 24 24"><path d="M9 4H6a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-3"/><path d="M9 3h6v4H9zM9 12h6M9 16h4"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="stars" viewBox="0 0 120 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6L2.5 9.4l6.6-.9zM36 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6L26.5 9.4l6.6-.9zM60 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6L50.5 9.4l6.6-.9zM84 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6L74.5 9.4l6.6-.9zM108 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6L98.5 9.4l6.6-.9z"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 0-5.9 5.9L3 18l3 3 5.8-5.8a4.5 4.5 0 0 0 5.9-5.9l-2.9 2.9-2.9-.1-.1-2.9z"/></symbol>
     <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
   </svg>
 
@@ -96,13 +99,20 @@
     <section class="section section--hero split">
       <div class="stack">
         <p class="eyebrow hero-in"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg><span>Slate, Tile and Flat Roofing</span></p>
-        <h1 class="hero-in">Protect your home with a roof built to last</h1>
+        <h1 class="hero-in"><span class="accent">Protect</span> your home with a roof built to last</h1>
         <p class="hero-in">Roofing explained clearly, from one slipped slate to a full <span class="nowrap">re-roof</span>. Every job follows the same steps: a careful inspection, a photo report and an itemised written quote.</p>
         <div class="hero__actions hero-in">
           <a href="#booking" class="btn btn--primary" data-open-modal><span>Book Free Inspection</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
           <a class="btn btn--secondary" href="#process"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg><span>See How It Works</span></a>
         </div>
-        <!-- Service-based indicators only. Add ratings or statistics only when they can be proved. -->
+        <!-- Placeholder figures for a fictional business. Keep the label unless real, provable figures replace them. -->
+        <div class="social hero-in">
+          <div class="social__row">
+            <p class="social__item"><strong class="social__num">4.5<span>/5</span></strong><span class="social__text"><span class="stars" role="img" aria-label="4.5 out of 5 stars, sample rating"><svg class="stars__base" aria-hidden="true"><use href="#stars"/></svg><svg class="stars__fill stars__fill--45" aria-hidden="true"><use href="#stars"/></svg></span><span>Sample review rating</span></span></p>
+            <p class="social__item"><strong class="social__num">200+</strong><span class="social__text"><span>Projects</span><span>Completed</span></span></p>
+          </div>
+          <p class="social__note">Illustrative demo figures. Not real, and not verified by any review service.</p>
+        </div>
         <ul class="trust hero-in" aria-label="What every inspection includes">
           <li class="trust__item">
             <span class="trust__icon"><svg class="icon icon--md" aria-hidden="true"><use href="#i-camera"/></svg></span>
@@ -158,6 +168,30 @@
       </div>
     </section>
 
+    <!-- Process: orange by default. main.js greys it out, then fills it as the visitor scrolls. -->
+    <section id="process" class="section section--tint">
+      <div class="section__head section__head--center">
+        <h2>Our Roofing Process</h2>
+        <p>Three clear steps, from the first look at your roof to the final check.</p>
+      </div>
+      <ol id="steps" class="steps">
+        <li class="step">
+          <span class="step__line" aria-hidden="true"><span class="step__fill"></span></span>
+          <span class="step__marker" aria-hidden="true"><svg class="icon icon--lg"><use href="#i-search"/></svg><span class="step__num">01</span></span>
+          <div class="step__body"><h3>Inspect</h3><p>We inspect your roof, identify underlying issues and document areas requiring attention.</p></div>
+        </li>
+        <li class="step">
+          <span class="step__line" aria-hidden="true"><span class="step__fill"></span></span>
+          <span class="step__marker" aria-hidden="true"><svg class="icon icon--lg"><use href="#i-clipboard"/></svg><span class="step__num">02</span></span>
+          <div class="step__body"><h3>Plan &amp; Quote</h3><p>We provide a detailed photo report, recommend the appropriate solution and prepare a transparent quotation.</p></div>
+        </li>
+        <li class="step">
+          <span class="step__marker" aria-hidden="true"><svg class="icon icon--lg"><use href="#i-wrench"/></svg><span class="step__num">03</span></span>
+          <div class="step__body"><h3>Repair &amp; Resolve</h3><p>We complete the agreed roofing work and perform a final quality inspection.</p></div>
+        </li>
+      </ol>
+    </section>
+
     <!-- Inspections -->
     <section id="inspections" class="section section--brand split">
       <div class="stack" data-reveal>
@@ -185,8 +219,8 @@
       </div>
     </section>
 
-    <!-- Process -->
-    <section id="process" class="section split">
+    <!-- Project view -->
+    <section id="project-view" class="section split">
       <div id="tracker-card" class="tracker" data-reveal>
         <div class="phone">
           <div class="phone__speaker"></div>
@@ -277,34 +311,69 @@
       </div>
     </section>
 
+    <!-- Testimonials: invented for the demonstration. Keep the labels unless real reviews replace them. -->
+    <section id="testimonials" class="section">
+      <div class="section__head section__head--center">
+        <p class="chip">Fictional portfolio examples</p>
+        <h2>What Our Customers Say</h2>
+        <p>These sample testimonials show how reviews could look. They are not from real customers.</p>
+      </div>
+      <div class="grid-3">
+        <figure class="card quote">
+          <span class="stars" role="img" aria-label="Sample rating: 5 out of 5 stars"><svg class="stars__base" aria-hidden="true"><use href="#stars"/></svg><svg class="stars__fill " aria-hidden="true"><use href="#stars"/></svg></span>
+          <blockquote><p>“Excellent communication from start to finish. The roof inspection was thorough, and the photo report made everything easy to understand.”</p></blockquote>
+          <figcaption class="card__foot">
+            <span class="quote__initials" aria-hidden="true">JM</span>
+            <span><span class="card__name">James Mitchell</span><span class="card__role">Fictional customer</span></span>
+          </figcaption>
+        </figure>
+        <figure class="card quote">
+          <span class="stars" role="img" aria-label="Sample rating: 5 out of 5 stars"><svg class="stars__base" aria-hidden="true"><use href="#stars"/></svg><svg class="stars__fill " aria-hidden="true"><use href="#stars"/></svg></span>
+          <blockquote><p>“Professional, reliable and transparent. The team explained the roofing issues clearly and provided a detailed quotation.”</p></blockquote>
+          <figcaption class="card__foot">
+            <span class="quote__initials" aria-hidden="true">DT</span>
+            <span><span class="card__name">David Thompson</span><span class="card__role">Fictional customer</span></span>
+          </figcaption>
+        </figure>
+        <figure class="card quote">
+          <span class="stars" role="img" aria-label="Sample rating: 5 out of 5 stars"><svg class="stars__base" aria-hidden="true"><use href="#stars"/></svg><svg class="stars__fill " aria-hidden="true"><use href="#stars"/></svg></span>
+          <blockquote><p>“A smooth experience throughout. The team explained the repair process clearly and paid great attention to detail.”</p></blockquote>
+          <figcaption class="card__foot">
+            <span class="quote__initials" aria-hidden="true">MW</span>
+            <span><span class="card__name">Michael Wilson</span><span class="card__role">Fictional customer</span></span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
     <!-- FAQs -->
-    <section id="faqs" class="section">
-      <div class="faqs" data-reveal>
-        <div class="faqs__head"><h2>Questions Before You Book?</h2><p>Straight answers about roofing work and this demonstration website.</p></div>
-        <div class="faqs__list">
+    <section id="faqs" class="section section--tint">
+      <div class="faqs">
+        <div class="faqs__head" data-reveal><h2>Questions Before You Book?</h2><p>Straight answers about roofing work and this demonstration website.</p></div>
+        <div class="faqs__list" data-reveal>
           <details class="faq" open>
-            <summary><span>Is Ridgeline Roofing a real company?</span><svg class="icon icon--md faq__icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <p>No. Ridgeline Roofing is a fictional business created by GHk Digities as a portfolio concept. It does not carry out roofing work, and it cannot take bookings.</p>
+            <summary><span>Is Ridgeline Roofing a real company?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>No. Ridgeline Roofing is a fictional business created by GHk Digities as a portfolio concept. It does not carry out roofing work, and it cannot take bookings.</p></div>
           </details>
           <details class="faq">
-            <summary><span>What would a roof inspection cover?</span><svg class="icon icon--md faq__icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <p>The roof covering, ridges, flashings, valleys, chimneys and gutters, plus the loft where there is access. The findings would be set out in a photo report with recommended next steps.</p>
+            <summary><span>What would a roof inspection cover?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>The roof covering, ridges, flashings, valleys, chimneys and gutters, plus the loft where there is access. The findings would be set out in a photo report with recommended next steps.</p></div>
           </details>
           <details class="faq">
-            <summary><span>Would a photo report help with an insurance claim?</span><svg class="icon icon--md faq__icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <p>It can give you clear, organised evidence of the damage. Your insurer decides whether a claim is covered, so a roofer should never promise the outcome.</p>
+            <summary><span>Would a photo report help with an insurance claim?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>It can give you clear, organised evidence of the damage. Your insurer decides whether a claim is covered, so a roofer should never promise the outcome.</p></div>
           </details>
           <details class="faq">
-            <summary><span>How long does a re-roof take?</span><svg class="icon icon--md faq__icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <p>It depends on the size of the roof, the covering, access and the weather. A roofer should survey the roof first, then agree a realistic programme in writing.</p>
+            <summary><span>How long does a re-roof take?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>It depends on the size of the roof, the covering, access and the weather. A roofer should survey the roof first, then agree a realistic programme in writing.</p></div>
           </details>
           <details class="faq">
-            <summary><span>Which roof covering is right for a UK home?</span><svg class="icon icon--md faq__icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <p>It depends on the pitch, the structure, the look of neighbouring homes and any planning or conservation rules. Slate, clay tile and concrete tile suit pitched roofs. Felt, rubber and fibreglass are common on flat roofs.</p>
+            <summary><span>Which roof covering is right for a UK home?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>It depends on the pitch, the structure, the look of neighbouring homes and any planning or conservation rules. Slate, clay tile and concrete tile suit pitched roofs. Felt, rubber and fibreglass are common on flat roofs.</p></div>
           </details>
           <details class="faq">
-            <summary><span>What happens to the details I type into the forms?</span><svg class="icon icon--md faq__icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <p>Nothing leaves your device. The forms check your entries in the browser to demonstrate the experience, then clear them. Nothing is submitted or stored.</p>
+            <summary><span>What happens to the details I type into the forms?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>Nothing leaves your device. The forms check your entries in the browser to demonstrate the experience, then clear them. Nothing is submitted or stored.</p></div>
           </details>
         </div>
       </div>
