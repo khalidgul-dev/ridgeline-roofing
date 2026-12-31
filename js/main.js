@@ -1,4 +1,4 @@
-/* Ridgeline Roofing: page behaviour. No dependencies. */
+/* Ridgeline Roofing: page behaviour. GSAP ScrollTrigger drives the process timeline only. */
 (() => {
   "use strict";
 
@@ -70,15 +70,15 @@
     onceVisible($("#compare-card"), { threshold: 0.25 }, () => setTimeout(() =>
       counters.forEach((counter) => countUp(counter, Number(counter.dataset.count))), 250));
 
-    const steps = $$(".checkin");
+    const checkins = $$(".checkin");
     const fill = $("#progress-fill");
     const percent = $("[data-progress-count]");
     if (fill && percent) {
-      [...steps, fill].forEach((element) => element.classList.add("is-pending"));
+      [...checkins, fill].forEach((element) => element.classList.add("is-pending"));
       percent.textContent = "0";
       onceVisible($("#tracker-card"), { threshold: 0.5 }, () => {
         fill.classList.remove("is-pending");
-        steps.forEach((step, index) => setTimeout(() => step.classList.remove("is-pending"), index * 150));
+        checkins.forEach((step, index) => setTimeout(() => step.classList.remove("is-pending"), index * 150));
         setTimeout(() => countUp(percent, Number(percent.dataset.progressCount)), 300);
       });
     }
@@ -107,6 +107,58 @@
         element.addEventListener("focusin", () => show(element));
         reveal.observe(element);
       });
+  }
+
+  /* Process timeline: progress follows the scroll position in both directions.
+     Without GSAP, or with reduced motion, the finished orange state stays. */
+  const steps = $("#steps");
+  if (steps && window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    const items = $$(".step", steps);
+    const fills = $$(".step__fill", steps);
+    const build = (axis, start, end) => {
+      const mark = (progress) => items.forEach((item, index) =>
+        item.classList.toggle("is-active", progress > 0 && progress >= index / fills.length - 0.005));
+      steps.classList.add("is-scrubbed");
+      mark(0);
+      const timeline = gsap.timeline({
+        defaults: { ease: "none", duration: 1 },
+        scrollTrigger: { trigger: steps, start, end, scrub: 0.5 },
+        onUpdate: () => mark(timeline.progress()),
+      });
+      fills.forEach((fill) => timeline.fromTo(fill, { [axis]: 0 }, { [axis]: 1 }));
+      return () => {
+        steps.classList.remove("is-scrubbed");
+        items.forEach((item) => item.classList.remove("is-active"));
+      };
+    };
+    const media = gsap.matchMedia();
+    media.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => build("scaleX", "top 78%", "top 28%"));
+    media.add("(max-width: 767.98px) and (prefers-reduced-motion: no-preference)", () => build("scaleY", "top 70%", "bottom 65%"));
+  }
+
+  /* FAQs: animate the native <details> height ----------------------------- */
+  if (!reduceMotion && Element.prototype.animate) {
+    $$(".faq").forEach((faq) => {
+      const body = $(".faq__body", faq);
+      let motion = null;
+      $("summary", faq).addEventListener("click", (event) => {
+        event.preventDefault();
+        const opening = !faq.open || faq.classList.contains("is-closing");
+        const from = faq.open ? body.offsetHeight : 0;
+        motion?.cancel();
+        faq.open = true;
+        faq.classList.toggle("is-closing", !opening);
+        motion = body.animate(
+          { height: [`${from}px`, `${opening ? body.scrollHeight : 0}px`], opacity: [from ? 1 : 0, opening ? 1 : 0] },
+          { duration: 320, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+        );
+        motion.onfinish = () => {
+          if (!opening) faq.open = false;
+          faq.classList.remove("is-closing");
+        };
+      });
+    });
   }
 
   /* Primary buttons lean towards the pointer ------------------------------ */
