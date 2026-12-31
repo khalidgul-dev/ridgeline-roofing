@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ridgeline Roofing — Website Concept by GHk Digities</title>
   <meta name="description" content="A fictional UK roofing website, designed and developed by GHk Digities to demonstrate landing page design, accessible forms and careful front-end delivery.">
-  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/images/hero-400.avif 400w, assets/images/hero-625.avif 625w" imagesizes="(min-width: 1152px) 504px, (min-width: 1024px) 44vw, calc(100vw - 48px)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/images/hero-roofer-420.avif 420w, assets/images/hero-roofer-640.avif 640w, assets/images/hero-roofer-840.avif 840w, assets/images/hero-roofer-1080.avif 1080w, assets/images/hero-roofer-1280.avif 1280w" imagesizes="(min-width: 1152px) 504px, (min-width: 1024px) 44vw, (min-width: 768px) 640px, (min-width: 640px) calc(100vw - 96px), calc(100vw - 48px)" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/plus-jakarta-sans-latin-800-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin-400-normal.woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
@@ -27,7 +27,7 @@
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-tick" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 12.5 9 5 9-5M3 17l9 5 9-5"/></symbol>
     <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
     <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
@@ -42,6 +42,7 @@
 
   <aside class="topbar" aria-label="About this website">
     <p><span class="topbar__dot" aria-hidden="true"></span><span>Fictional roofing website concept — designed and developed by <strong>GHk Digities</strong>.</span></p>
+    <a href="case-study.html">Read the case study</a>
   </aside>
 
   <header class="site-header">
@@ -76,9 +77,9 @@
     <!-- Hero -->
     <section class="section section--hero split">
       <div class="stack">
-        <p class="eyebrow hero-in"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg><span>Roof Inspections · Repairs · Replacements</span></p>
-        <h1 class="hero-in">Protect your home with a roof built to&nbsp;last</h1>
-        <p class="lead hero-in">Roofing explained clearly, from one slipped tile to a full replacement. Every job follows the same steps: a careful inspection, a photo report and an itemised written quote.</p>
+        <p class="eyebrow hero-in"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg><span>Slate, Tile and Flat Roofing</span></p>
+        <h1 class="hero-in">Protect your home with a roof built to last</h1>
+        <p class="lead hero-in">Roofing explained clearly, from one slipped slate to a full re-roof. Every job follows the same steps: a careful inspection, a photo report and an itemised written quote.</p>
         <div class="hero__actions hero-in">
           <a href="#booking" class="btn btn--primary" data-open-modal><span>Book Free Inspection</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
           <a class="btn btn--secondary" href="#process"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg><span>See How It Works</span></a>
@@ -91,9 +92,9 @@
       </div>
       <div class="media">
         <picture>
-              <source type="image/avif" srcset="assets/images/hero-400.avif 400w, assets/images/hero-625.avif 625w" sizes="(min-width: 1152px) 504px, (min-width: 1024px) 44vw, calc(100vw - 48px)">
-              <img class="media__img" src="assets/images/hero-625.webp" srcset="assets/images/hero-400.webp 400w, assets/images/hero-625.webp 625w" sizes="(min-width: 1152px) 504px, (min-width: 1024px) 44vw, calc(100vw - 48px)" width="625" height="396" alt="Roofer standing on a partly stripped roof of a brick house" fetchpriority="high" decoding="async">
-            </picture>
+          <source type="image/avif" srcset="assets/images/hero-roofer-420.avif 420w, assets/images/hero-roofer-640.avif 640w, assets/images/hero-roofer-840.avif 840w, assets/images/hero-roofer-1080.avif 1080w, assets/images/hero-roofer-1280.avif 1280w" sizes="(min-width: 1152px) 504px, (min-width: 1024px) 44vw, (min-width: 768px) 640px, (min-width: 640px) calc(100vw - 96px), calc(100vw - 48px)">
+          <img class="media__img" src="assets/images/hero-roofer-840.webp" srcset="assets/images/hero-roofer-420.webp 420w, assets/images/hero-roofer-640.webp 640w, assets/images/hero-roofer-840.webp 840w, assets/images/hero-roofer-1080.webp 1080w, assets/images/hero-roofer-1280.webp 1280w" sizes="(min-width: 1152px) 504px, (min-width: 1024px) 44vw, (min-width: 768px) 640px, (min-width: 640px) calc(100vw - 96px), calc(100vw - 48px)" width="1280" height="811" alt="Male roofer in a hard hat, gloves and high-visibility clothing clearing leaves from a roof valley" fetchpriority="high" decoding="async">
+        </picture>
         <div class="media__badges">
           <p class="glass-badge"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Photo Report With Every Inspection</span></p>
           <p class="seal"><b>Concept</b> image</p>
@@ -107,24 +108,24 @@
       <div class="grid-3 grid-3--services">
         <article class="service">
           <div class="service__head">
-            <span class="service__icon"><svg class="icon icon--md" aria-hidden="true"><use href="#i-clock"/></svg></span>
-            <h3 class="title-sm">Roof Inspections</h3>
-          </div>
-          <p>A methodical check of the roof covering, flashings, gutters and loft space, with photos and plain-English notes on anything that needs attention.</p>
-        </article>
-        <article class="service">
-          <div class="service__head">
             <span class="service__icon"><svg class="icon icon--md" aria-hidden="true"><use href="#i-home"/></svg></span>
-            <h3 class="title-sm">Roof Replacement</h3>
+            <h3 class="title-sm">Slate and Tile Roofing</h3>
           </div>
-          <p>A planned programme from scaffolding to clean-up, with the materials, timescale and responsibilities agreed in writing before work begins.</p>
+          <p>Pitched roofs in natural slate, clay or concrete tile, from replacing a few damaged pieces to a complete re-roof with new membrane and battens.</p>
         </article>
         <article class="service">
           <div class="service__head">
-            <span class="service__icon"><svg class="icon icon--md" aria-hidden="true"><use href="#i-shield"/></svg></span>
-            <h3 class="title-sm">Storm Damage Support</h3>
+            <span class="service__icon"><svg class="icon icon--md" aria-hidden="true"><use href="#i-layers"/></svg></span>
+            <h3 class="title-sm">Flat Roofing</h3>
           </div>
-          <p>Damage is photographed and described clearly, giving you organised evidence to share with your insurer. The insurer decides what is covered.</p>
+          <p>Renewal for extensions, garages and dormers, with felt, rubber and fibreglass systems compared in plain English before you choose.</p>
+        </article>
+        <article class="service">
+          <div class="service__head">
+            <span class="service__icon"><svg class="icon icon--md" aria-hidden="true"><use href="#i-search"/></svg></span>
+            <h3 class="title-sm">Repairs and Inspections</h3>
+          </div>
+          <p>A methodical check of slates, tiles, leadwork and gutters, with photos and clear notes on what needs attention now and what can wait.</p>
         </article>
       </div>
     </section>
@@ -133,7 +134,7 @@
     <section id="inspections" class="section split">
       <div class="stack" data-reveal>
         <h2>Stop Small Leaks Before They Turn Into Major Interior Repairs</h2>
-        <p>Roof damage often goes unnoticed until water reaches the ceiling. A regular inspection looks for slipped tiles, worn flashing and hidden damp while they are still small jobs.</p>
+        <p>Roof damage often goes unnoticed until water reaches the ceiling. A regular inspection looks for slipped slates, cracked tiles, worn leadwork and hidden damp while they are still small jobs.</p>
         <ul class="bullets">
           <li>Photos of every issue found, with a plain-English explanation</li>
           <li>An itemised written quote, so each cost is easy to question</li>
@@ -145,7 +146,7 @@
         <div class="panel__head"><p class="panel__title">Why Early Checks Matter</p><p class="panel__note">Illustrative example</p></div>
         <div class="compare compare--good">
           <p class="compare__flag">Act early</p>
-          <div><p class="compare__title">Early Inspection &amp; Minor Repair</p><p class="compare__meta">Reseal flashing, refix slipped tiles</p></div>
+          <div><p class="compare__title">Early Inspection &amp; Minor Repair</p><p class="compare__meta">Renew leadwork, refix slipped slates</p></div>
           <p class="pill pill--good"><span data-count="2">2</span> stages</p>
         </div>
         <div class="compare compare--bad">
@@ -169,7 +170,7 @@
               </li>
               <li class="checkin">
                 <svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg>
-                <div><p class="checkin__title">Old Covering Removed</p><p class="checkin__meta">Timbers checked and photographed</p></div>
+                <div><p class="checkin__title">Old Covering Removed</p><p class="checkin__meta">Rafters checked and photographed</p></div>
               </li>
               <li class="checkin checkin--now">
                 <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
@@ -183,7 +184,7 @@
         </div>
       </div>
       <div class="stack" data-reveal>
-        <h2>See Every Step of Your Roof Replacement, Start to Finish</h2>
+        <h2>See Every Step of Your <span class="nowrap">Re-Roof</span>, From Survey to Sign-Off</h2>
         <p>Good roofing work is easy to follow. This interface concept shows how a roofer could present each stage to a homeowner. It is a design illustration, not a working tracking product.</p>
         <ul class="ticks">
           <li><svg class="icon icon--md" aria-hidden="true"><use href="#i-search"/></svg><span><strong>Inspect:</strong> photos, findings and options</span></li>
@@ -197,37 +198,52 @@
     <section id="examples" class="section section--tint">
       <div class="section__head">
         <h2>Example Roofing Projects</h2>
-        <p>Illustrative scenarios that show how project work could be presented. They are not completed client work.</p>
+        <p>Illustrative scenarios using stock photography. They show how project pages could look and are not completed client work.</p>
       </div>
       <div class="grid-3 grid-3--cards">
         <article class="card">
+          <picture class="card__media">
+            <source type="image/avif" srcset="assets/images/example-chimney-360.avif 360w, assets/images/example-chimney-720.avif 720w" sizes="(min-width: 1152px) 330px, (min-width: 768px) 30vw, calc(100vw - 48px)">
+            <img src="assets/images/example-chimney-720.webp" srcset="assets/images/example-chimney-360.webp 360w, assets/images/example-chimney-720.webp 720w" sizes="(min-width: 1152px) 330px, (min-width: 768px) 30vw, calc(100vw - 48px)" width="720" height="480" alt="Brick chimney and weathered tiled roof on a period house" loading="lazy" decoding="async">
+          </picture>
           <div class="card__body">
             <p class="card__tag">Repair example</p>
-            <h3 class="title-sm">Slipped tiles and worn flashing</h3>
+            <h3 class="title-sm">Chimney and leadwork repairs</h3>
+            <p class="card__text">How a small repair could be explained, from the first photo to the finished detail.</p>
           </div>
           <div class="card__foot">
             <span class="card__icon"><svg class="icon icon--md" aria-hidden="true"><use href="#i-search"/></svg></span>
-            <div><p class="card__name">What the page would show</p><p class="card__role">Photos before, during and after</p></div>
+            <div><p class="card__name">Page content</p><p class="card__role">Before, during and after photos</p></div>
           </div>
         </article>
         <article class="card">
+          <picture class="card__media">
+            <source type="image/avif" srcset="assets/images/example-tile-360.avif 360w, assets/images/example-tile-720.avif 720w" sizes="(min-width: 1152px) 330px, (min-width: 768px) 30vw, calc(100vw - 48px)">
+            <img src="assets/images/example-tile-720.webp" srcset="assets/images/example-tile-360.webp 360w, assets/images/example-tile-720.webp 720w" sizes="(min-width: 1152px) 330px, (min-width: 768px) 30vw, calc(100vw - 48px)" width="720" height="480" alt="New clay roof tiles being laid over timber battens" loading="lazy" decoding="async">
+          </picture>
           <div class="card__body">
-            <p class="card__tag">Replacement example</p>
-            <h3 class="title-sm">Full roof renewal</h3>
+            <p class="card__tag">Re-roof example</p>
+            <h3 class="title-sm">Clay tile re-roof</h3>
+            <p class="card__text">How a larger project could be set out, with each layer of the roof described.</p>
           </div>
           <div class="card__foot">
-            <span class="card__icon"><svg class="icon icon--md" aria-hidden="true"><use href="#i-home"/></svg></span>
-            <div><p class="card__name">What the page would show</p><p class="card__role">Scope, materials and programme</p></div>
+            <span class="card__icon"><svg class="icon icon--md" aria-hidden="true"><use href="#i-clipboard"/></svg></span>
+            <div><p class="card__name">Page content</p><p class="card__role">Scope, materials and programme</p></div>
           </div>
         </article>
         <article class="card">
+          <picture class="card__media">
+            <source type="image/avif" srcset="assets/images/example-flat-360.avif 360w, assets/images/example-flat-720.avif 720w" sizes="(min-width: 1152px) 330px, (min-width: 768px) 30vw, calc(100vw - 48px)">
+            <img src="assets/images/example-flat-720.webp" srcset="assets/images/example-flat-360.webp 360w, assets/images/example-flat-720.webp 720w" sizes="(min-width: 1152px) 330px, (min-width: 768px) 30vw, calc(100vw - 48px)" width="720" height="480" alt="Male roofer in gloves laying waterproof membrane on a flat roof" loading="lazy" decoding="async">
+          </picture>
           <div class="card__body">
-            <p class="card__tag">Storm example</p>
-            <h3 class="title-sm">Damage record for an insurer</h3>
+            <p class="card__tag">Flat roof example</p>
+            <h3 class="title-sm">Flat roof renewal</h3>
+            <p class="card__text">How material choices could be compared, so a homeowner can decide with confidence.</p>
           </div>
           <div class="card__foot">
-            <span class="card__icon"><svg class="icon icon--md" aria-hidden="true"><use href="#i-camera"/></svg></span>
-            <div><p class="card__name">What the page would show</p><p class="card__role">Dated photos and written notes</p></div>
+            <span class="card__icon"><svg class="icon icon--md" aria-hidden="true"><use href="#i-layers"/></svg></span>
+            <div><p class="card__name">Page content</p><p class="card__role">Options and care advice</p></div>
           </div>
         </article>
       </div>
@@ -236,7 +252,7 @@
     <!-- FAQs -->
     <section id="faqs" class="section">
       <div class="faqs" data-reveal>
-        <div class="faqs__head"><h2>Questions Before You Book?</h2><p>Straight answers about roof inspections, timescales and this demonstration website.</p></div>
+        <div class="faqs__head"><h2>Questions Before You Book?</h2><p>Straight answers about roofing work and this demonstration website.</p></div>
         <div class="faqs__list">
           <details class="faq" open>
             <summary><span>Is Ridgeline Roofing a real company?</span><svg class="icon icon--md faq__icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
@@ -251,8 +267,12 @@
             <p>It can give you clear, organised evidence of the damage. Your insurer decides whether a claim is covered, so a roofer should never promise the outcome.</p>
           </details>
           <details class="faq">
-            <summary><span>How long does a full roof replacement take?</span><svg class="icon icon--md faq__icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <summary><span>How long does a re-roof take?</span><svg class="icon icon--md faq__icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
             <p>It depends on the size of the roof, the covering, access and the weather. A roofer should survey the roof first, then agree a realistic programme in writing.</p>
+          </details>
+          <details class="faq">
+            <summary><span>Which roof covering is right for a UK home?</span><svg class="icon icon--md faq__icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>It depends on the pitch, the structure, the look of neighbouring homes and any planning or conservation rules. Slate, clay tile and concrete tile suit pitched roofs. Felt, rubber and fibreglass are common on flat roofs.</p>
           </details>
           <details class="faq">
             <summary><span>What happens to the details I type into the forms?</span><svg class="icon icon--md faq__icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
@@ -284,9 +304,9 @@
         <div>
           <h3>Services</h3>
           <ul>
-            <li><a href="#services">Roof Inspections</a></li>
-            <li><a href="#services">Roof Replacement</a></li>
-            <li><a href="#services">Storm Damage Support</a></li>
+            <li><a href="#services">Slate and Tile Roofing</a></li>
+            <li><a href="#services">Flat Roofing</a></li>
+            <li><a href="#services">Repairs and Inspections</a></li>
           </ul>
         </div>
         <div>
@@ -301,6 +321,7 @@
         <div>
           <h3>Demo and privacy</h3>
           <p id="privacy">The forms on this website are demonstrations. They do not collect, send or store personal information.</p>
+          <p class="site-footer__link"><a href="case-study.html">Read the case study</a></p>
         </div>
         <form id="newsletter-form" class="newsletter" novalidate>
           <label for="newsletter-email">Seasonal Roof Tips <span class="tag">Demo</span></label>
@@ -347,9 +368,9 @@
             <label for="lead-issue">How can we help?</label>
             <select id="lead-issue">
               <option>Roof inspection</option>
-              <option>Active roof leak</option>
-              <option>Storm damage</option>
-              <option>Roof replacement quote</option>
+              <option>Roof leak or storm damage</option>
+              <option>Slate or tile re-roof</option>
+              <option>Flat roof renewal</option>
             </select>
           </div>
           <button type="submit" class="btn btn--primary btn--block" data-needs-js disabled>Complete Booking Demo</button>
