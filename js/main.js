@@ -129,6 +129,11 @@
     };
     toggle.addEventListener("click", () => setMenu(menu.hidden));
     menu.addEventListener("click", (event) => { if (event.target.closest("a")) setMenu(false); });
+    addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || menu.hidden) return;
+      setMenu(false);
+      toggle.focus();
+    });
   }
 
   /* Booking popup --------------------------------------------------------- */
@@ -138,18 +143,53 @@
     const formView = $("#booking-form-view");
     const success = $("#booking-success");
     const showSuccess = (done) => { formView.hidden = done; success.hidden = !done; };
-    const close = () => {
-      modal.hidden = true;
-      resetForm();
+    let opener = null;
+
+    const open = (trigger) => {
+      opener = trigger;
+      showSuccess(false);
+      modal.showModal();
+      document.documentElement.classList.add("is-locked");
+      $("#booking-title").focus();
     };
 
-    $$("[data-open-modal]").forEach((opener) => opener.addEventListener("click", () => {
-      showSuccess(false);
-      modal.hidden = false;
-    }));
-    $$("[data-close-modal]").forEach((closer) => closer.addEventListener("click", close));
-    modal.addEventListener("click", (event) => { if (event.target === modal) close(); });
-    addEventListener("keydown", (event) => { if (event.key === "Escape") close(); });
+    /* "close" fires for the buttons, the backdrop and the Escape key alike. */
+    modal.addEventListener("close", () => {
+      document.documentElement.classList.remove("is-locked");
+      resetForm();
+      opener?.focus({ preventScroll: true });
+    });
+    $$("[data-close-modal]").forEach((button) => button.addEventListener("click", () => modal.close()));
+    modal.addEventListener("click", (event) => { if (event.target === modal) modal.close(); });
+
+    /* Openers are links, so the popup still opens if this script never runs. */
+    $$("[data-open-modal]").forEach((link) => {
+      link.setAttribute("role", "button");
+      link.setAttribute("aria-haspopup", "dialog");
+      link.addEventListener("click", (event) => { event.preventDefault(); open(link); });
+      link.addEventListener("keydown", (event) => {
+        if (event.key === " ") { event.preventDefault(); open(link); }
+      });
+    });
+    if (location.hash === "#booking") {
+      history.replaceState(null, "", location.pathname);
+      open(null);
+    }
+
+    /* Keep Tab inside the popup rather than letting it reach the browser toolbar. */
+    modal.addEventListener("keydown", (event) => {
+      if (event.key !== "Tab") return;
+      const stops = $$("button:not(:disabled), input, select, a[href]", modal).filter((item) => item.offsetParent);
+      const first = stops[0];
+      const last = stops[stops.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !stops.includes(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
 
     /* Demonstration validation. Entries are checked here in the browser only. */
     const status = $("#booking-status");
@@ -197,6 +237,7 @@
       }
       resetForm();
       showSuccess(true);
+      $("#booking-success-title").focus();
     });
   }
 

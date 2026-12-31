@@ -11,7 +11,9 @@
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/main.js" defer></script>
 </head>
-<body>
+<body id="home">
+  <a class="skip-link" href="#content">Skip to main content</a>
+
   <!-- Icon sprite: reference with <use href="#i-name"> -->
   <svg class="sprite" aria-hidden="true">
     <symbol id="logo" viewBox="0 0 180 56">
@@ -53,11 +55,11 @@
         <a href="#faqs">FAQs</a>
       </nav>
       <div class="site-header__actions">
-        <button type="button" class="btn btn--primary btn--pill btn--header" data-open-modal>
+        <a href="#booking" class="btn btn--primary btn--pill btn--header" data-open-modal>
           <span>Free Inspection</span>
           <span class="btn__disc"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
-        </button>
-        <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-menu"><svg class="icon icon--md" aria-hidden="true"><use href="#i-menu"/></svg></button>
+        </a>
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><svg class="icon icon--md" aria-hidden="true"><use href="#i-menu"/></svg></button>
       </div>
     </div>
     <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile" hidden>
@@ -69,7 +71,8 @@
     </nav>
   </header>
 
-  <main id="home" class="page">
+  <div class="page">
+  <main id="content" tabindex="-1">
     <!-- Hero -->
     <section class="section section--hero split">
       <div class="stack">
@@ -77,7 +80,7 @@
         <h1 class="hero-in">Protect your home with a roof built to&nbsp;last</h1>
         <p class="lead hero-in">Roofing explained clearly, from one slipped tile to a full replacement. Every job follows the same steps: a careful inspection, a photo report and an itemised written quote.</p>
         <div class="hero__actions hero-in">
-          <button type="button" class="btn btn--primary" data-open-modal><span>Book Free Inspection</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+          <a href="#booking" class="btn btn--primary" data-open-modal><span>Book Free Inspection</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
           <a class="btn btn--secondary" href="#process"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg><span>See How It Works</span></a>
         </div>
         <ul class="hero__proof hero-in">
@@ -100,25 +103,26 @@
 
     <!-- Services -->
     <section id="services" class="section section--tight">
+      <h2 class="visually-hidden">Roofing Services</h2>
       <div class="grid-3 grid-3--services">
         <article class="service">
           <div class="service__head">
             <span class="service__icon"><svg class="icon icon--md" aria-hidden="true"><use href="#i-clock"/></svg></span>
-            <h2 class="title-sm">Roof Inspections</h2>
+            <h3 class="title-sm">Roof Inspections</h3>
           </div>
           <p>A methodical check of the roof covering, flashings, gutters and loft space, with photos and plain-English notes on anything that needs attention.</p>
         </article>
         <article class="service">
           <div class="service__head">
             <span class="service__icon"><svg class="icon icon--md" aria-hidden="true"><use href="#i-home"/></svg></span>
-            <h2 class="title-sm">Roof Replacement</h2>
+            <h3 class="title-sm">Roof Replacement</h3>
           </div>
           <p>A planned programme from scaffolding to clean-up, with the materials, timescale and responsibilities agreed in writing before work begins.</p>
         </article>
         <article class="service">
           <div class="service__head">
             <span class="service__icon"><svg class="icon icon--md" aria-hidden="true"><use href="#i-shield"/></svg></span>
-            <h2 class="title-sm">Storm Damage Support</h2>
+            <h3 class="title-sm">Storm Damage Support</h3>
           </div>
           <p>Damage is photographed and described clearly, giving you organised evidence to share with your insurer. The insurer decides what is covered.</p>
         </article>
@@ -148,7 +152,7 @@
           <div><p class="compare__title">Delayed Water Damage Repair</p><p class="compare__meta">Roof repair, drying out, insulation, plasterboard, mould treatment, redecoration</p></div>
           <p class="pill pill--bad"><span data-count="6">6</span> stages</p>
         </div>
-        <button type="button" class="text-link" data-open-modal><span>Try the inspection booking demo</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        <a href="#booking" class="text-link" data-open-modal><span>Try the inspection booking demo</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
       </div>
     </section>
 
@@ -263,12 +267,15 @@
       <div class="cta" data-reveal>
         <p class="cta__chip">Interactive Demonstration</p>
         <h2>Don't Wait for the Next Storm to Find Out You Have a Leak</h2>
-        <button type="button" class="btn btn--primary btn--pill btn--wide" data-open-modal><span>Book Free Inspection</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button>
+        <a href="#booking" class="btn btn--primary" data-open-modal><span>Book Free Inspection</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
         <p class="cta__note">Try the booking form. It is a demonstration, so nothing you enter is submitted or stored.</p>
       </div>
     </section>
 
+  </main>
+
     <footer class="site-footer">
+      <h2 class="visually-hidden">Site information</h2>
       <div class="site-footer__grid">
         <div>
           <a class="logo-link" href="#home" aria-label="Ridgeline Roofing Home"><svg class="logo logo--footer" viewBox="0 0 180 56" aria-hidden="true"><use href="#logo"/></svg></a>
@@ -306,16 +313,16 @@
       </div>
       <div class="site-footer__legal"><p>© 2026 GHk Digities</p><p>Fictional roofing website concept</p></div>
     </footer>
-  </main>
+  </div>
 
   <!-- Booking popup -->
-  <div id="booking" class="modal" role="dialog" aria-modal="true" aria-labelledby="booking-title" hidden>
-    <div class="modal__panel">
-      <button type="button" class="modal__close" data-close-modal aria-label="Close modal"><svg class="icon icon--md" aria-hidden="true"><use href="#i-close"/></svg></button>
+  <dialog id="booking" class="modal" aria-labelledby="booking-title" aria-describedby="booking-intro">
+    <button type="button" class="modal__close" data-close-modal data-needs-js disabled aria-label="Close booking demo"><svg class="icon icon--md" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <div class="modal__scroll">
       <div id="booking-form-view">
         <p class="modal__chip">Demonstration form</p>
-        <h2 id="booking-title">Book Your Free Inspection</h2>
-        <p class="modal__intro">Ridgeline Roofing is fictional. Nothing you type here is submitted or stored.</p>
+        <h2 id="booking-title" tabindex="-1">Book Your Free Inspection</h2>
+        <p id="booking-intro" class="modal__intro">Ridgeline Roofing is fictional. Nothing you type here is submitted or stored.</p>
         <!-- Inputs have no name attributes on purpose, so a browser can never serialise them into a request. -->
         <form id="booking-form" class="form" novalidate>
           <p id="booking-status" class="visually-hidden" role="status"></p>
@@ -345,18 +352,18 @@
               <option>Roof replacement quote</option>
             </select>
           </div>
-          <button type="submit" class="btn btn--primary btn--pill btn--block" data-needs-js disabled>Complete Booking Demo</button>
+          <button type="submit" class="btn btn--primary btn--block" data-needs-js disabled>Complete Booking Demo</button>
           <p class="form__note">Just looking? <button type="button" id="fill-sample" class="inline-link" data-needs-js disabled>Fill in sample details</button></p>
-          <noscript><p class="form__note">This demonstration needs JavaScript, so the buttons are switched off.</p></noscript>
+          <noscript><p class="form__note">This demonstration needs JavaScript, so the buttons are switched off. <a class="inline-link" href="#content">Back to the page</a></p></noscript>
         </form>
       </div>
       <div id="booking-success" class="success" hidden>
         <span class="success__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-tick"/></svg></span>
-        <h2>Demo Completed Successfully</h2>
+        <h2 id="booking-success-title" tabindex="-1">Demo Completed Successfully</h2>
         <p>This is a portfolio demonstration. No information has been submitted or stored.</p>
         <button type="button" class="btn btn--blue" data-close-modal>Done</button>
       </div>
     </div>
-  </div>
+  </dialog>
 </body>
 </html>
